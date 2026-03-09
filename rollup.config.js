@@ -1,15 +1,15 @@
 export default [
   {
-    input: 'src/index.js',
+    input: "src/index.js",
     output: [
       {
-        file: 'dist/bundle.cjs',
-        format: 'cjs',
+        file: "dist/bundle.cjs",
+        format: "cjs",
       },
       {
-        file: 'dist/bundle.js',
-        format: 'esm',
-      }
-    ]
-  }
+        file: "dist/bundle.js",
+        format: "esm",
+      },
+    ],
+  },
 ];
