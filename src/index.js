@@ -1,21 +1,33 @@
 import { parsers } from "prettier/parser-yaml.js";
 
-const sortKeys = (ast) => {
-  if (!ast) return;
-  if (ast.type === "document") {
-    walkYaml(ast);
+const getKeyName = (node) => {
+  if (!node || !node.children || node.children.length === 0) return "";
+  const keyNode = node.children[0];
+  if (!keyNode) return "";
+
+  // Handle different potential AST structures for keys
+  if (keyNode.value !== undefined) return String(keyNode.value);
+  if (keyNode.children && keyNode.children.length > 0) {
+    const firstChild = keyNode.children[0];
+    if (firstChild.value !== undefined) return String(firstChild.value);
   }
-  return ast;
+  return "";
 };
 
 const walkYaml = (node) => {
+  if (!node) return;
+
   if (node.type === "mapping") {
-    if (!node.children) return;
-    node.children = node.children.sort((a, b) => {
-      return a.children[0].children[0].value.localeCompare(
-        b.children[0].children[0].value
-      );
-    });
+    if (node.children && node.children.length > 1) {
+      node.children.sort((a, b) => {
+        const keyA = getKeyName(a);
+        const keyB = getKeyName(b);
+        return keyA.localeCompare(keyB, undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
+      });
+    }
   }
 
   if (node.children) {
@@ -23,13 +35,18 @@ const walkYaml = (node) => {
   }
 };
 
+const sortKeys = (ast) => {
+  walkYaml(ast);
+  return ast;
+};
+
 export default {
   parsers: {
     yaml: {
       ...parsers.yaml,
-      parse: (text) => {
-        const ast = parsers.yaml.parse(text);
-        if (ast.children && ast.children[0]) sortKeys(ast.children[0]);
+      parse: (text, options) => {
+        const ast = parsers.yaml.parse(text, options);
+        sortKeys(ast);
         return ast;
       },
     },

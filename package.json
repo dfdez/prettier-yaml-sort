@@ -1,20 +1,40 @@
 {
   "name": "prettier-yaml-sort",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A Prettier plugin for alphabetically sorting YAML keys",
   "type": "module",
   "main": "dist/bundle.cjs",
   "module": "dist/bundle.js",
+  "files": [
+    "dist",
+    "src"
+  ],
   "author": "Dfdez",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dfdez/prettier-yaml-sort.git"
+  },
+  "keywords": [
+    "prettier",
+    "prettier-plugin",
+    "yaml",
+    "sort",
+    "sort-keys"
+  ],
   "scripts": {
-    "build": "rollup -c"
+    "build": "rollup -c",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "peerDependencies": {
     "prettier": "^3.1.0"
   },
   "devDependencies": {
+    "eslint": "^8.54.0",
     "prettier": "^3.1.0",
-    "rollup": "^4.4.1"
+    "rollup": "^4.4.1",
+    "vitest": "^0.34.6"
   }
 }
